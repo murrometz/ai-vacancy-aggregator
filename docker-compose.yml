@@ -1,0 +1,62 @@
+services:
+  postgres:
+    image: postgres:15
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:?}
+      POSTGRES_USER: ${POSTGRES_USER:?}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build:
+      context: ./app/api
+      dockerfile: docker/dev/Dockerfile.api
+    # environment — без изменений
+    ports:
+      - "8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      - ./app/api/alembic:/app/alembic
+      - ./app/api/src:/app/src
+    command: [ "sh", "-c", "alembic upgrade head && uvicorn src.api.main:app --host 0.0.0.0 --port 8000 --reload" ]
+
+  telegram-worker:
+    build:
+      context: ./app/api
+      dockerfile: docker/dev/Dockerfile.api
+    # environment — без JWT_SECRET
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      - ./app/api/src:/app/src
+      - telegram_session:/app/sessions
+    command: python -m src.worker.telegram_worker
+
+  ui:
+    build:
+      context: ./app/ui
+      dockerfile: docker/dev/Dockerfile.ui
+    environment:
+      VITE_API_URL: /api
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./app/ui:/app
+      - ui_node_modules:/app/node_modules
+    command: npm run dev -- --host 0.0.0.0
+
+volumes:
+  postgres_data:
+  telegram_session:
+  ui_node_modules:
