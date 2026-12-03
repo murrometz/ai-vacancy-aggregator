@@ -1,0 +1,51 @@
+# Loki: приём логов от Alloy (push через HTTP API) и чтение их Grafana.
+#
+# Alloy шлёт логи на http://loki:3100/loki/api/v1/push — этот эндпойнт
+# слушает по дефолту, отдельная настройка не нужна.
+#
+# Ключевые решения для dev-стека:
+#  - filesystem вместо cloud-хранилища: логи лежат в docker-томе loki_data;
+#  - boltdb-shipper + single binary: простейший валидный режим без кластера;
+#  - schema v13 (не v11): под новыми версиями Loki только она; v13 = boltdb-shipper
+#    + tsdb для индексов, это то, что ставится по умолчанию в Loki 3.x;
+#  - allow_structured_metadata: false — без него Loki 3.x отказывается стартовать
+#    при schema v13 без JSON-bucket'а (мы не используем structured metadata —
+#    trace_id у нас лежит в строке JSON, как обычное поле).
+#
+# Уровни retention: 7 дней индексов хватит для dev-диагностики; не
+# ограничивать retention — риск переполнить диск, а Loki сам ничего не чистит.
+
+auth_enabled: false
+
+server:
+  http_listen_port: 3100
+
+common:
+  path_prefix: /loki
+  storage:
+    filesystem:
+      chunks_directory: /loki/chunks
+      rules_directory: /loki/rules
+  replication_factor: 1
+  ring:
+    kvstore:
+      store: inmemory
+
+schema_config:
+  configs:
+    - from: 2024-01-01
+      store: tsdb
+      object_store: filesystem
+      schema: v13
+      index:
+        prefix: index_
+        period: 24h
+
+limits_config:
+  allow_structured_metadata: false
+  retention_period: 168h   # 7 дней
+
+compactor:
+  working_directory: /loki/compactor
+  retention_enabled: true   # чтобы retention_period реально работал, а не только метрился
+  delete_request_store: filesystem

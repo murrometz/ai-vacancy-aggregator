@@ -18,37 +18,71 @@ services:
   api:
     build:
       context: ./app/api
-      dockerfile: docker/dev/Dockerfile.api
-    # environment — без изменений
+      dockerfile: ../../docker/dev/Dockerfile.api
+    environment:
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}
+      TELEGRAM_API_ID: ${TELEGRAM_API_ID:?}
+      TELEGRAM_API_HASH: ${TELEGRAM_API_HASH:?}
+      TELEGRAM_SESSION_NAME: ${TELEGRAM_SESSION_NAME:?}
+      TELEGRAM_STRING_SESSION: ${TELEGRAM_STRING_SESSION:?}
+      LLM_API_KEY: ${LLM_API_KEY:?}
+      LLM_BASE_URL: ${LLM_BASE_URL:?}
+      LLM_MODEL: ${LLM_MODEL:?}
+      JWT_SECRET: ${JWT_SECRET:?}
+      APP_VERSION: ${APP_VERSION:?}
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}   # configure_logging(settings.log_level) в main.py
+      # --- этап 2: опциональны, пустые значения = graceful degradation ---
+      OTLP_ENDPOINT: http://tempo:4317          # grpc-экспортёр OTel (telemetry.py)
+      SENTRY_DSN: ${SENTRY_DSN:-}                      # пусто — sentry_sdk.init no-op
+      SENTRY_TRACES_SAMPLE_RATE: ${SENTRY_TRACES_SAMPLE_RATE:-0.2}
     ports:
-      - "8000:8000"
+      - "8000:8000"   # api + смонтированный /metrics на том же порту
     depends_on:
       postgres:
         condition: service_healthy
     volumes:
       - ./app/api/alembic:/app/alembic
       - ./app/api/src:/app/src
-    command: [ "sh", "-c", "alembic upgrade head && uvicorn src.api.main:app --host 0.0.0.0 --port 8000 --reload" ]
+      - ./infrastructure/certs:/app/certs:ro
+    command: [ "sh", "-c", "alembic upgrade head && uvicorn src.main:app --host 0.0.0.0 --port 8000 --reload" ]
 
-  telegram-worker:
+  worker:
     build:
       context: ./app/api
-      dockerfile: docker/dev/Dockerfile.api
-    # environment — без JWT_SECRET
+      dockerfile: ../../docker/dev/Dockerfile.api
+    environment:
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}
+      TELEGRAM_API_ID: ${TELEGRAM_API_ID:?}
+      TELEGRAM_API_HASH: ${TELEGRAM_API_HASH:?}
+      TELEGRAM_SESSION_NAME: ${TELEGRAM_SESSION_NAME:?}
+      TELEGRAM_STRING_SESSION: ${TELEGRAM_STRING_SESSION:?}
+      LLM_API_KEY: ${LLM_API_KEY:?}
+      LLM_BASE_URL: ${LLM_BASE_URL:?}
+      LLM_MODEL: ${LLM_MODEL:?}
+      APP_VERSION: ${APP_VERSION:?}
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+      METRICS_PORT: ${METRICS_PORT:-9100}   # HTTP /metrics воркера
+      # --- этап 2: как у api ---
+      OTLP_ENDPOINT: http://tempo:4317
+      SENTRY_DSN: ${SENTRY_DSN:-}
+      SENTRY_TRACES_SAMPLE_RATE: ${SENTRY_TRACES_SAMPLE_RATE:-0.2}
+    ports:
+      - "9100:9100"   # скрейп Prometheus'ом (этап 2) и локальная проверка curl
     depends_on:
       postgres:
         condition: service_healthy
     volumes:
       - ./app/api/src:/app/src
       - telegram_session:/app/sessions
-    command: python -m src.worker.telegram_worker
+      - ./infrastructure/certs:/app/certs:ro
+      - llm_cache:/root/.cache/huggingface
+    command: sh -c "test -f /app/src/services/models/nli_onnx/onnx/model_quantized.onnx || \
+      python -m src.scripts.download_classifier_model; exec python -m src.worker.worker"
 
   ui:
     build:
       context: ./app/ui
-      dockerfile: docker/dev/Dockerfile.ui
-    environment:
-      VITE_API_URL: /api
+      dockerfile: ../../docker/dev/Dockerfile.ui
     ports:
       - "5173:5173"
     volumes:
@@ -56,7 +90,90 @@ services:
       - ui_node_modules:/app/node_modules
     command: npm run dev -- --host 0.0.0.0
 
+  # ==================== Этап 2: стек наблюдаемости ====================
+  # Ни один сервис приложения НЕ зависит от них (depends_on нет) сознательно:
+  # наблюдаемость не может быть точкой отказа — при незапущенном стеке
+  # api/worker работают (спаны локальные, Sentry no-op), OTLP-экспортёр
+  # ретраит отправку сам, docker-логи пишутся независимо от Loki.
+
+  prometheus:
+    image: prom/prometheus:v2.53.1
+    # remote_write-приёмник нужен для RED-метрик, которые Tempo генерирует
+    # из трейсов (tempo.yaml → overrides.defaults.metrics_generator.remote_write):
+    # флаг включает эндпойнт /api/v1/write, блока в prometheus.yml для этого нет
+    command:
+      - "--config.file=/etc/prometheus/prometheus.yml"
+      - "--web.enable-remote-write-receiver"
+    volumes:
+      - ./infrastructure/observability/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus_data:/prometheus
+    ports:
+      - "9090:9090"   # web-интерфейс для отладки скрейпа (если скрейп не пошёл)
+
+  loki:
+    image: grafana/loki:3.1.1
+    volumes:
+      - ./infrastructure/observability/loki-config.yml:/etc/loki/config.yml:ro
+      - loki_data:/loki
+    command: -config.file=/etc/loki/config.yml
+    # порт 3100 наружу не публикуем: Loki нужен только Alloy и Grafana внутри сети
+
+  tempo:
+    image: grafana/tempo:2.6.0
+    volumes:
+      - ./infrastructure/observability/tempo.yaml:/etc/tempo/tempo.yaml:ro
+      - tempo_data:/var/tempo
+    command: ["-config.file=/etc/tempo/tempo.yaml"]
+    # 4317 (OTLP grpc) и 4318 (OTLP http) — только внутри сети;
+    # 3200 наружу не публикуем: query API нужен только Grafana
+
+  alloy:
+    image: grafana/alloy:v1.2.1
+    volumes:
+      - ./infrastructure/observability/alloy/config.alloy:/etc/alloy/config.alloy:ro
+      - /var/run/docker.sock:/var/run/docker.sock:ro   # discovery + чтение логов через docker API
+    command: run --server.http.listen-addr=0.0.0.0:12345 /etc/alloy/config.alloy
+    user: "0"   # доступ к docker.sock (сокет принадлежит root)
+
+  grafana:
+    image: grafana/grafana:11.3.0
+    environment:
+      GF_SECURITY_ADMIN_USER: ${GRAFANA_USER:-admin}
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_PASSWORD:-admin}
+      GF_USERS_ALLOW_SIGN_UP: "false"
+    volumes:
+      # provisioning: datasource'ы и провайдер дашбордов подхватываются при старте
+      - ./infrastructure/observability/grafana/provisioning/datasources:/etc/grafana/provisioning/datasources:ro
+      - ./infrastructure/observability/grafana/provisioning/dashboards:/etc/grafana/provisioning/dashboards:ro
+      - grafana_data:/var/lib/grafana
+    ports:
+      - "3000:3000"   # UI Grafana: http://localhost:3000
+    depends_on:
+      - prometheus
+      - loki
+      - tempo
+
+  mkdocs:
+    image: squidfunk/mkdocs-material:9.5.15
+    command: serve --dev-addr 0.0.0.0:8000 -f /docs/mkdocs.yml
+    ports:
+      - "8001:8000"
+    volumes:
+      - .:/docs
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000"]
+      interval: 5s
+      timeout: 2s
+      retries: 3
+
 volumes:
   postgres_data:
   telegram_session:
   ui_node_modules:
+  llm_cache:
+  prometheus_data:
+  loki_data:
+  tempo_data:
+  grafana_data:
+

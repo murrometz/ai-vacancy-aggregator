@@ -1,0 +1,2 @@
+src/services/models/nli_onnx/onnx/
+src/services/models/nli_onnx/*.onnx

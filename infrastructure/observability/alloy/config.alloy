@@ -1,0 +1,38 @@
+// Grafana Alloy: сбор docker-логов всех сервисов проекта и отправка в Loki.
+// Комментарии только через "//": комментарии в стиле shell и YAML-файлов
+// здесь запрещены, Alloy такой синтаксис не принимает.
+
+// Источник контейнеров: docker socket читается Alloy-контейнером.
+// discovery.docker экспортирует targets (список контейнеров с метаданными).
+discovery.docker "containers" {
+  host = "unix:///var/run/docker.sock"
+}
+
+// Релейбл: из имени контейнера достаём чистое имя без ведущего слэша
+// и ставим его лейблом service. Логи ищем в Loki по {service="api"} и т.п.
+// discovery.relabel принимает targets и экспортирует output (после правил).
+discovery.relabel "docker" {
+  targets = discovery.docker.containers.targets
+
+  rule {
+    source_labels = ["__meta_docker_container_name"]
+    regex         = "/(.*)"
+    target_label  = "service"
+  }
+}
+
+// Читаем stdout/stderr всех контейнеров и пересылаем в один пайплайн.
+// Релейбленные цели приходят из discovery.relabel.docker.output.
+loki.source.docker "containers" {
+  host       = "unix:///var/run/docker.sock"
+  targets    = discovery.relabel.docker.output
+  forward_to = [loki.write.default.receiver]
+  labels     = { job = "docker" }
+}
+
+// Отправка в Loki внутри сети compose.
+loki.write "default" {
+  endpoint {
+    url = "http://loki:3100/loki/api/v1/push"
+  }
+}

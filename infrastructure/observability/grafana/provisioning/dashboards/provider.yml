@@ -1,0 +1,16 @@
+# Grafana: провайдер дашбордов — откуда читать JSON-файлы дашбордов.
+# Папка смонтирована в compose: ./infrastructure/observability/grafana/dashboards
+# -> /var/lib/grafana/dashboards. Дашборды подхватываются при старте,
+# правки JSON-файлов подхватываются перезагрузкой страницы (provisioning
+# перечитывает файлы периодически).
+apiVersion: 1
+
+providers:
+  - name: job-scoring
+    orgId: 1
+    folder: Job Scoring
+    type: file
+    updateIntervalSeconds: 30
+    options:
+      path: /etc/grafana/provisioning/dashboards
+      foldersFromFilesStructure: false

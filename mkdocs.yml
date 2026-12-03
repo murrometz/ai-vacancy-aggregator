@@ -1,0 +1,10 @@
+site_name: Job Scoring
+theme:
+  name: material
+  language: ru
+nav:
+  - Обзор: index.md
+  - Архитектура: architecture/index.md
+  - LLM: llm/index.md
+  - Лимиты: limits/index.md
+  - Безопасность: security/index.md

@@ -1,0 +1,431 @@
+channels:
+  # ===== Джуниорские и общие IT =====
+  - {username: podrabotki_it, title: Подработки в IT, вакансии с малым опытом, categories: [it_general], experience: [junior], format: vacancies, default_priority: 1}
+  - {username: juno_jobs, title: Вакансии для junior и intern, categories: [it_general, career], experience: [junior, intern], format: vacancies, default_priority: 1}
+  - {username: jobs_juniors_remote, title: Удалёнка для джунов и стажёров, categories: [it_general, remote], experience: [junior], format: vacancies, default_priority: 1}
+  - {username: juniors_intern_developers, title: Frontend/Backend/Mobile джуниоры, categories: [dev, it_general], experience: [junior, intern], format: vacancies, default_priority: 1}
+  - {username: jun_and_job, title: Старт и развитие карьеры в IT, categories: [it_general, career], experience: [junior], format: vacancies, default_priority: 1}
+  - {username: jobbyrussia, title: Вакансии без опыта, categories: [it_general], experience: [junior], format: vacancies, default_priority: 2}
+  - {username: stagirovky, title: Стажировочная, categories: [it_general, internship], experience: [intern], format: vacancies, default_priority: 1}
+  - {username: stage_first, title: Первая ступень карьеры, categories: [it_general, internship], experience: [junior, intern], format: vacancies, default_priority: 2}
+  - {username: profenture, title: Стажировки и волонтёрство, categories: [internship], experience: [intern], format: vacancies, default_priority: 2}
+  - {username: changellenge, title: Стажировки в международных корпорациях, categories: [internship], experience: [junior, intern], format: vacancies, default_priority: 2}
+  - {username: scholarshipscorner, title: Стипендии и гранты, categories: [education], experience: [any], format: vacancies, default_priority: 4, enabled: false}
+  - {username: opportunitiescircleofficial, title: Программы обмена, categories: [education], experience: [any], format: vacancies, default_priority: 4, enabled: false}
+  - {username: brain_drain_ru, title: Стажировки и гранты за рубежом, categories: [internship, relocation], experience: [junior, middle], format: vacancies, default_priority: 3}
+
+  # ===== Python / Backend =====
+  - {username: ru_pythonjobs, title: Python разработчики, categories: [python, backend], experience: [junior, middle, senior], format: vacancies, default_priority: 1}
+  - {username: forpython, title: Вакансии для Python-разработчиков, categories: [python, backend], experience: [junior, middle, senior], format: vacancies, default_priority: 1}
+  - {username: job_python, title: Python вакансии всех уровней, categories: [python, backend], experience: [junior, middle, senior], format: vacancies, default_priority: 2}
+  - {username: job_pythonz, title: Python работа и проекты, categories: [python, backend], experience: [junior, middle], format: vacancies, default_priority: 2}
+  - {username: pythonrabota, title: Новые Python вакансии ежедневно, categories: [python, backend], experience: [junior, middle, senior], format: vacancies, default_priority: 2}
+  - {username: pythonpythonjobs, title: Стажировки и вакансии Python, categories: [python, internship], experience: [junior, intern], format: vacancies, default_priority: 1}
+  - {username: python_jobs, title: Python jobs международные, categories: [python, remote], experience: [junior, middle, senior], format: vacancies, default_priority: 2}
+  - {username: python_job_board, title: Доска вакансий Python, categories: [python], experience: [junior, middle, senior], format: vacancies, default_priority: 2}
+  - {username: python_job, title: Python стажировки, categories: [python, internship], experience: [junior, intern], format: vacancies, default_priority: 1}
+  - {username: python_django_work, title: Python и Django работа, categories: [python, backend], experience: [junior, middle, senior], format: vacancies, default_priority: 2}
+  - {username: runello_rus_python, title: Удалёнка для Python, categories: [python, remote], experience: [junior, middle, senior], format: vacancies, default_priority: 2}
+  - {username: django_jobs, title: Django вакансии, categories: [python, backend], experience: [junior, middle, senior], format: vacancies, default_priority: 2}
+  - {username: django_jobs_board, title: Доска вакансий Django, categories: [python, backend], experience: [junior, middle, senior], format: vacancies, default_priority: 2}
+  - {username: ru_python, title: Русскоязычное Python комьюнити, categories: [python], experience: [any], format: community, default_priority: 3}
+  - {username: runello_rus_backend, title: Удалёнка для Backend, categories: [backend, remote], experience: [junior, middle, senior], format: vacancies, default_priority: 2}
+
+  # ===== Frontend / JavaScript =====
+  - {username: frontenddev, title: Фронтенд-разработка всех уровней, categories: [frontend], experience: [junior, middle, senior], format: vacancies, default_priority: 1}
+  - {username: forfrontend, title: JavaScript, Node.js разработчики, categories: [frontend], experience: [junior, middle, senior], format: vacancies, default_priority: 1}
+  - {username: front_end_jobs, title: Фронтенд вакансии и проекты, categories: [frontend], experience: [junior, middle, senior], format: vacancies, default_priority: 2}
+  - {username: frontend_rabota, title: Работа для frontend-разработчиков, categories: [frontend], experience: [junior, middle, senior], format: vacancies, default_priority: 2}
+  - {username: javascript_jobs, title: JavaScript вакансии всех уровней, categories: [frontend], experience: [junior, middle, senior], format: vacancies, default_priority: 1}
+  - {username: javascript_jobs_feed, title: Автоматическая лента JS вакансий, categories: [frontend], experience: [junior, middle, senior], format: vacancies, default_priority: 2}
+  - {username: JScript_jobs, title: Отобранные JS вакансии, categories: [frontend], experience: [junior, middle, senior], format: vacancies, default_priority: 2}
+  - {username: jsspeak, title: JavaScript комьюнити и вакансии, categories: [frontend], experience: [junior, middle, senior], format: community, default_priority: 3}
+  - {username: forweb, title: Фронтенд, веб-дизайн, программирование, categories: [frontend, design], experience: [junior, middle, senior], format: vacancies, default_priority: 2}
+  - {username: job_webdev, title: Веб-разработка, вёрстка, дизайн, categories: [frontend, design], experience: [junior, middle], format: vacancies, default_priority: 2}
+  - {username: reactjs_jobs, title: React проекты и вакансии, categories: [frontend, react], experience: [junior, middle, senior], format: vacancies, default_priority: 1}
+  - {username: job_react, title: React разработчики всех уровней, categories: [frontend, react], experience: [junior, middle, senior], format: vacancies, default_priority: 2}
+  - {username: react_js_jobs, title: React JS вакансии, categories: [frontend, react], experience: [junior, middle, senior], format: vacancies, default_priority: 2}
+  - {username: vuejs_jobs, title: Vue.js вакансии и проекты, categories: [frontend, vue], experience: [junior, middle, senior], format: vacancies, default_priority: 2}
+  - {username: angular_jobs, title: Angular разработчики, categories: [frontend, angular], experience: [junior, middle, senior], format: vacancies, default_priority: 2}
+  - {username: angular_jobs_feed, title: Автоматическая лента Angular, categories: [frontend, angular], experience: [junior, middle, senior], format: vacancies, default_priority: 3}
+  - {username: typescript_jobs, title: TypeScript специалисты, categories: [frontend], experience: [junior, middle, senior], format: vacancies, default_priority: 2}
+  - {username: react_native_jobs, title: React Native разработчики, categories: [mobile], experience: [junior, middle, senior], format: vacancies, default_priority: 2}
+  - {username: nodejs_jobs, title: Node.js backend вакансии, categories: [backend, nodejs], experience: [junior, middle, senior], format: vacancies, default_priority: 2}
+  - {username: nodejsjobsfeed, title: Автоматическая лента Node.js, categories: [backend, nodejs], experience: [junior, middle, senior], format: vacancies, default_priority: 3}
+  - {username: runello_rus_javascript, title: Удалёнка JavaScript, categories: [frontend, remote], experience: [junior, middle, senior], format: vacancies, default_priority: 2}
+  - {username: runello_rus_typescript, title: Удалёнка TypeScript, categories: [frontend, remote], experience: [junior, middle, senior], format: vacancies, default_priority: 2}
+  - {username: runello_rus_html, title: Удалёнка HTML-вёрстальщиков, categories: [frontend, remote], experience: [junior], format: vacancies, default_priority: 2}
+  - {username: runello_rus_webdevelopment, title: Удалёнка web-разработчиков, categories: [frontend, backend, remote], experience: [junior, middle, senior], format: vacancies, default_priority: 2}
+  - {username: backend_frontend_jobs, title: Frontend и Backend вакансии, categories: [frontend, backend], experience: [junior, middle, senior], format: vacancies, default_priority: 1}
+  - {username: frontendInterview, title: Подготовка к собеседованиям по фронтенду, categories: [frontend, career], experience: [junior, middle], format: community, default_priority: 3}
+  - {username: holder_job_devs, title: Вакансии для middle/senior разработчиков и блокчейн, categories: [frontend, blockchain], experience: [middle, senior], format: vacancies, default_priority: 3}
+
+  # ===== PHP =====
+  - {username: php_jobs, title: PHP разработчики всех уровней, categories: [php, backend], experience: [junior, middle, senior], format: vacancies, default_priority: 2}
+  - {username: jobforphp, title: Вакансии для PHP-разработчиков, categories: [php, backend], experience: [junior, middle, senior], format: vacancies, default_priority: 2}
+  - {username: rabotaphp, title: Работа PHP программистов, categories: [php, backend], experience: [junior, middle, senior], format: vacancies, default_priority: 2}
+  - {username: runello_rus_php, title: Удалёнка для PHP, categories: [php, remote], experience: [junior, middle, senior], format: vacancies, default_priority: 2}
+  - {username: symfony_careers, title: Symfony вакансии и карьера, categories: [php, backend], experience: [junior, middle, senior], format: vacancies, default_priority: 3}
+  - {username: yii_jobs, title: Yii framework вакансии, categories: [php, backend], experience: [junior, middle, senior], format: vacancies, default_priority: 3}
+  - {username: laravel_jobs, title: Laravel специалисты, categories: [php, backend], experience: [junior, middle, senior], format: vacancies, default_priority: 3}
+
+  # ===== Java / JVM =====
+  - {username: java_jobs, title: Java вакансии всех уровней, categories: [java, backend], experience: [junior, middle, senior], format: vacancies, default_priority: 2}
+  - {username: job_javadevs, title: Java разработчики от Junior, categories: [java, backend], experience: [junior, middle], format: vacancies, default_priority: 1}
+  - {username: job_java, title: Java работа и проекты, categories: [java, backend], experience: [junior, middle, senior], format: vacancies, default_priority: 2}
+  - {username: java_c_net_golang_jobs, title: Java, C#, .NET, Golang, categories: [java, dotnet, golang], experience: [junior, middle, senior], format: vacancies, default_priority: 3}
+  - {username: alljvmjobs, title: "JVM-вакансии: Java, Scala, Kotlin, Clojure", categories: [java], experience: [junior, middle, senior], format: vacancies, default_priority: 2}
+  - {username: jvmjobs, title: JVM вакансии и проекты, categories: [java], experience: [junior, middle, senior], format: vacancies, default_priority: 2}
+  - {username: spring_jobs, title: Spring Framework вакансии, categories: [java, backend], experience: [junior, middle, senior], format: vacancies, default_priority: 3}
+
+  # ===== .NET и C# =====
+  - {username: dotnet_jobs, title: .NET разработчики, categories: [dotnet, backend], experience: [junior, middle, senior], format: vacancies, default_priority: 2}
+  - {username: DotNetRuJobs, title: Официальный канал DotNet.ru, categories: [dotnet, backend], experience: [junior, middle, senior], format: vacancies, default_priority: 2}
+  - {username: DotNetRuJobsFeed, title: Автоматическая лента DotNet.ru, categories: [dotnet, backend], experience: [junior, middle, senior], format: vacancies, default_priority: 3}
+  - {username: csharp_jobs, title: C# специалисты всех уровней, categories: [dotnet], experience: [junior, middle, senior], format: vacancies, default_priority: 2}
+  - {username: forcsharp, title: C# и .NET вакансии, categories: [dotnet], experience: [junior, middle, senior], format: vacancies, default_priority: 2}
+  - {username: csharpdevjob, title: Отборные вакансии для C# разработчиков, categories: [dotnet], experience: [middle, senior], format: vacancies, default_priority: 3}
+  - {username: runello_rus_c, title: Удалёнка для C#/.NET, categories: [dotnet, remote], experience: [junior, middle, senior], format: vacancies, default_priority: 2}
+
+  # ===== Go / Rust / Ruby / прочие языки =====
+  - {username: golang_jobs, title: Golang вакансии, categories: [golang, backend], experience: [junior, middle, senior], format: vacancies, default_priority: 2}
+  - {username: golang_jobsgo, title: Golang работа, categories: [golang, backend], experience: [junior, middle, senior], format: vacancies, default_priority: 2}
+  - {username: golangjob, title: Вакансии Go-разработчиков, categories: [golang, backend], experience: [junior, middle, senior], format: vacancies, default_priority: 2}
+  - {username: job_golang, title: Go и Rust вакансии, categories: [golang, rust], experience: [junior, middle, senior], format: vacancies, default_priority: 2}
+  - {username: forgoandrust, title: Go и Rust разработчики, categories: [golang, rust], experience: [junior, middle, senior], format: vacancies, default_priority: 2}
+  - {username: runello_rus_goland, title: Удалёнка для Golang, categories: [golang, remote], experience: [junior, middle, senior], format: vacancies, default_priority: 2}
+  - {username: ruby_jobs, title: Ruby разработчики, categories: [ruby, backend], experience: [junior, middle, senior], format: vacancies, default_priority: 3}
+  - {username: rubyjob, title: Ruby вакансии и проекты, categories: [ruby, backend], experience: [junior, middle, senior], format: vacancies, default_priority: 3}
+  - {username: forruby, title: Ruby и Elixir вакансии, categories: [ruby], experience: [junior, middle, senior], format: vacancies, default_priority: 3}
+  - {username: elixir_jobs, title: Elixir вакансии, categories: [ruby], experience: [junior, middle, senior], format: vacancies, default_priority: 3}
+  - {username: rust_jobs, title: Rust разработчики, categories: [rust, backend], experience: [junior, middle, senior], format: vacancies, default_priority: 2}
+  - {username: rust_jobs_feed, title: Автоматическая лента Rust, categories: [rust, backend], experience: [junior, middle, senior], format: vacancies, default_priority: 3}
+  - {username: kotlin_jobs, title: Kotlin специалисты, categories: [kotlin, backend, mobile], experience: [junior, middle, senior], format: vacancies, default_priority: 3}
+  - {username: scala_jobs, title: Scala вакансии, categories: [scala, backend], experience: [middle, senior], format: vacancies, default_priority: 3}
+  - {username: scala_jobs_feed, title: Автоматическая лента Scala, categories: [scala, backend], experience: [middle, senior], format: vacancies, default_priority: 3}
+  - {username: cpp_jobs, title: C++ разработчики, categories: [cpp, backend], experience: [junior, middle, senior], format: vacancies, default_priority: 2}
+  - {username: forcpp, title: C и C++ вакансии, categories: [cpp, backend], experience: [junior, middle, senior], format: vacancies, default_priority: 2}
+  - {username: ProCxx, title: Сообщество C++ профессионалов, categories: [cpp], experience: [any], format: community, default_priority: 4}
+  - {username: ProCxxJobs, title: Вакансии для C++ разработчиков, categories: [cpp], experience: [junior, middle, senior], format: vacancies, default_priority: 2}
+  - {username: runello_rus_c20, title: Удалёнка для C/C++, categories: [cpp, remote], experience: [junior, middle, senior], format: vacancies, default_priority: 3}
+  - {username: haskell_job, title: Haskell вакансии, categories: [functional], experience: [middle, senior], format: vacancies, default_priority: 4, enabled: false}
+  - {username: profunctor_jobs, title: Функциональное программирование, categories: [functional], experience: [middle, senior], format: vacancies, default_priority: 4, enabled: false}
+
+  # ===== Мобильная разработка =====
+  - {username: mobile_jobs, title: iOS и Android вакансии, categories: [mobile], experience: [junior, middle, senior], format: vacancies, default_priority: 1}
+  - {username: forallmobile, title: iOS, Android, React Native, categories: [mobile], experience: [junior, middle, senior], format: vacancies, default_priority: 2}
+  - {username: mobdevjobs, title: Мобильная разработка всех платформ, categories: [mobile], experience: [junior, middle, senior], format: vacancies, default_priority: 2}
+  - {username: mobile_vacancies, title: Мобильные вакансии, categories: [mobile], experience: [junior, middle, senior], format: vacancies, default_priority: 2}
+  - {username: ios_android_swift_kotlin_jobs, title: Нативная iOS и Android разработка, categories: [mobile], experience: [junior, middle, senior], format: vacancies, default_priority: 2}
+  - {username: ios_jobs, title: iOS разработка, categories: [mobile], experience: [junior, middle, senior], format: vacancies, default_priority: 2}
+  - {username: android_jobs, title: Android вакансии, categories: [mobile], experience: [junior, middle, senior], format: vacancies, default_priority: 2}
+  - {username: androidev, title: Android разработчики, categories: [mobile], experience: [junior, middle, senior], format: vacancies, default_priority: 2}
+  - {username: flutter_jobs, title: Flutter разработчики, categories: [mobile, flutter], experience: [junior, middle, senior], format: vacancies, default_priority: 2}
+  - {username: flutter_dart_job, title: Flutter и Dart, categories: [mobile, flutter], experience: [junior, middle, senior], format: vacancies, default_priority: 3}
+  - {username: flutterroles, title: Flutter роли и позиции, categories: [mobile, flutter], experience: [junior, middle, senior], format: vacancies, default_priority: 3}
+  - {username: dartlang_jobs, title: Dart язык программирования, categories: [mobile, flutter], experience: [junior, middle, senior], format: vacancies, default_priority: 3}
+  - {username: dartuz_jobs, title: Dart вакансии Узбекистан, categories: [mobile, regional], experience: [junior, middle], format: vacancies, default_priority: 4}
+  - {username: swift_jobs, title: Swift специалисты, categories: [mobile], experience: [junior, middle, senior], format: vacancies, default_priority: 3}
+  - {username: xamarin_jobs, title: Xamarin разработчики, categories: [mobile], experience: [middle, senior], format: vacancies, default_priority: 4, enabled: false}
+  - {username: runello_rus_mobileappdevelopment, title: Удалёнка мобильная разработка, categories: [mobile, remote], experience: [junior, middle, senior], format: vacancies, default_priority: 2}
+
+  # ===== DevOps и администрирование =====
+  - {username: devops_jobs, title: DevOps инженеры, categories: [devops], experience: [junior, middle, senior], format: vacancies, default_priority: 1}
+  - {username: devops_jobs_feed, title: Автоматическая лента DevOps, categories: [devops], experience: [junior, middle, senior], format: vacancies, default_priority: 2}
+  - {username: fordevops, title: Сисадмины, DevOps, SRE, categories: [devops], experience: [junior, middle, senior], format: vacancies, default_priority: 2}
+  - {username: DevOpsSRE_Jobs, title: DevOps и SRE вакансии, categories: [devops], experience: [junior, middle, senior], format: vacancies, default_priority: 2}
+  - {username: devops_geeklink, title: DevOps от geeklink, categories: [devops], experience: [junior, middle, senior], format: vacancies, default_priority: 2}
+  - {username: devopssjob, title: DevOps job, categories: [devops], experience: [junior, middle, senior], format: vacancies, default_priority: 3}
+  - {username: sysadmin_jobs, title: Системные администраторы, categories: [devops], experience: [junior, middle, senior], format: vacancies, default_priority: 2}
+  - {username: sysadm_in_job, title: Sysadmin работа, categories: [devops], experience: [junior, middle, senior], format: vacancies, default_priority: 3}
+  - {username: sysadmin_rabota, title: Sysadmin вакансии, categories: [devops], experience: [junior, middle, senior], format: vacancies, default_priority: 3}
+  - {username: kubernetes_jobs, title: Kubernetes специалисты, categories: [devops], experience: [middle, senior], format: vacancies, default_priority: 3}
+
+  # ===== QA и тестирование =====
+  - {username: qa_jobs, title: Тестировщики и автоматизаторы, categories: [qa], experience: [junior, middle, senior], format: vacancies, default_priority: 1}
+  - {username: forallqa, title: Ручное и автоматизированное тестирование, categories: [qa], experience: [junior, middle, senior], format: vacancies, default_priority: 2}
+  - {username: qa_chillout_jobs, title: QA вакансии с подробным описанием, categories: [qa], experience: [junior, middle, senior], format: vacancies, default_priority: 2}
+  - {username: testjobs, title: QA вакансии, categories: [qa], experience: [junior, middle, senior], format: vacancies, default_priority: 2}
+  - {username: ingamejob_qa, title: QA тестировщики в геймдеве, categories: [qa, gamedev], experience: [junior, middle, senior], format: vacancies, default_priority: 3}
+  - {username: vacancy_qa, title: Вакансии для тестировщиков, categories: [qa], experience: [junior, middle, senior], format: vacancies, default_priority: 2}
+  - {username: DEJobs, title: Data Engineering и QA, categories: [qa, data], experience: [junior, middle, senior], format: vacancies, default_priority: 3}
+
+  # ===== GameDev =====
+  - {username: gamedevjobs, title: Игровая индустрия, categories: [gamedev], experience: [junior, middle, senior], format: vacancies, default_priority: 1}
+  - {username: Gamedevjobs, title: GameDev вакансии, categories: [gamedev], experience: [junior, middle, senior], format: vacancies, default_priority: 2}
+  - {username: gamedevjob, title: Вакансии и резюме геймдев, categories: [gamedev], experience: [junior, middle, senior], format: vacancies, default_priority: 2}
+  - {username: job_gamedev, title: Работа в геймдеве, categories: [gamedev], experience: [junior, middle, senior], format: vacancies, default_priority: 2}
+  - {username: devjobs, title: GameDev и разработка, categories: [gamedev, dev], experience: [junior, middle, senior], format: vacancies, default_priority: 2}
+  - {username: forgamedev, title: Вакансии в геймдеве, categories: [gamedev], experience: [junior, middle, senior], format: vacancies, default_priority: 2}
+  - {username: young_gamedev, title: Работа в геймдеве для начинающих, categories: [gamedev], experience: [junior], format: vacancies, default_priority: 1}
+  - {username: gamedev_vakansii, title: Вакансии геймдев-индустрии, categories: [gamedev], experience: [junior, middle, senior], format: vacancies, default_priority: 2}
+  - {username: rabota_v_gamedeve, title: Работа в игровой индустрии, categories: [gamedev], experience: [junior, middle, senior], format: vacancies, default_priority: 2}
+  - {username: GameDev_and_Tech_vacancy, title: GameDev и Tech вакансии, categories: [gamedev], experience: [junior, middle, senior], format: vacancies, default_priority: 2}
+  - {username: gamedev_unity_unreal_engine_jobs, title: Unity и Unreal вакансии, categories: [gamedev], experience: [junior, middle, senior], format: vacancies, default_priority: 2}
+  - {username: gdjobs, title: GameDev jobs, categories: [gamedev], experience: [junior, middle, senior], format: vacancies, default_priority: 3}
+  - {username: gamedevjobtinder, title: Быстрый подбор в геймдев, categories: [gamedev], experience: [junior, middle], format: vacancies, default_priority: 3}
+  - {username: DevZoneGD, title: Лучшие вакансии Gamedev, categories: [gamedev], experience: [junior, middle, senior], format: vacancies, default_priority: 2}
+  - {username: DevZoneJunior, title: Начинающие специалисты Gamedev, categories: [gamedev], experience: [junior], format: vacancies, default_priority: 1}
+  - {username: unity_jobs, title: Unity разработчики, categories: [gamedev, unity], experience: [junior, middle, senior], format: vacancies, default_priority: 2}
+  - {username: unityjobs_pub, title: Unity публикации, categories: [gamedev, unity], experience: [any], format: community, default_priority: 4}
+  - {username: Jobs_Unity, title: Unity вакансии, categories: [gamedev, unity], experience: [junior, middle, senior], format: vacancies, default_priority: 2}
+  - {username: unreal_jobs, title: Unreal Engine, categories: [gamedev, unreal], experience: [junior, middle, senior], format: vacancies, default_priority: 2}
+  - {username: uejobs, title: Unreal Engine вакансии и стажировки, categories: [gamedev, unreal], experience: [junior, middle, senior], format: vacancies, default_priority: 2}
+  - {username: ue_pub, title: Unreal публикации, categories: [gamedev, unreal], experience: [any], format: community, default_priority: 4}
+  - {username: ingamejob_producing, title: Продюсеры и менеджеры геймдев, categories: [gamedev, product], experience: [junior, middle, senior], format: vacancies, default_priority: 3}
+  - {username: ingamejob_marketing, title: Маркетологи и PR геймдев, categories: [gamedev, marketing], experience: [junior, middle, senior], format: vacancies, default_priority: 3}
+  - {username: ingamejob_support, title: Комьюнити-менеджеры геймдев, categories: [gamedev, content], experience: [junior, middle], format: vacancies, default_priority: 3}
+
+  # ===== Blockchain и Web3 =====
+  - {username: blockchain_jobs, title: Блокчейн вакансии, categories: [crypto, blockchain], experience: [junior, middle, senior], format: vacancies, default_priority: 1}
+  - {username: Blockchain_geeklink, title: Блокчейн от geeklink, categories: [crypto, blockchain], experience: [junior, middle, senior], format: vacancies, default_priority: 2}
+  - {username: web3jobs, title: Web3 специалисты, categories: [crypto, blockchain], experience: [junior, middle, senior], format: vacancies, default_priority: 1}
+  - {username: job_web3, title: Отобранные Web3 вакансии, categories: [crypto, blockchain], experience: [junior, middle, senior], format: vacancies, default_priority: 1}
+  - {username: yourweb3jobs, title: Web3 jobs международные, categories: [crypto, remote], experience: [junior, middle, senior], format: vacancies, default_priority: 2}
+  - {username: opento_crypto, title: Крипто вакансии, categories: [crypto, it_general], experience: [junior, middle, senior], format: vacancies, default_priority: 2}
+  - {username: solidity_jobs, title: Solidity разработчики, categories: [crypto, blockchain], experience: [junior, middle, senior], format: vacancies, default_priority: 2}
+  - {username: soliditydevjobs, title: Solidity dev вакансии, categories: [crypto, blockchain], experience: [junior, middle, senior], format: vacancies, default_priority: 2}
+  - {username: ibcghr, title: Блокчейн-индустрия, categories: [crypto], experience: [any], format: community, default_priority: 3}
+  - {username: cryptoDevJobs, title: Разработчики в криптоиндустрии, categories: [crypto, blockchain], experience: [junior, middle, senior], format: vacancies, default_priority: 2}
+  - {username: cryptojobslist, title: Крипто-список вакансий, categories: [crypto], experience: [junior, middle, senior], format: vacancies, default_priority: 2}
+  - {username: cryptoheadhunter, title: Крипто-хедхантер, categories: [crypto], experience: [middle, senior], format: vacancies, default_priority: 3}
+  - {username: eth_jobs, title: Ethereum jobs, categories: [crypto, blockchain], experience: [junior, middle, senior], format: vacancies, default_priority: 2}
+  - {username: ethereum_hh, title: Ethereum вакансии, categories: [crypto, blockchain], experience: [junior, middle, senior], format: vacancies, default_priority: 2}
+  - {username: ethereum_jobs_market, title: Ethereum маркет, categories: [crypto, blockchain], experience: [junior, middle, senior], format: vacancies, default_priority: 3}
+  - {username: work2earn_crypto, title: Нетворкинг-чат по крипте, categories: [crypto, networking], experience: [any], format: community, default_priority: 3}
+
+  # ===== AI и Data Science =====
+  - {username: aiml_jobs, title: AI/ML специалисты, categories: [data, ai], experience: [junior, middle, senior], format: vacancies, default_priority: 1}
+  - {username: datasciencejobs, title: Data Science и ML, categories: [data, ai], experience: [junior, middle, senior], format: vacancies, default_priority: 2}
+  - {username: datascienceml_jobs, title: Data Science ML вакансии, categories: [data, ai], experience: [junior, middle, senior], format: vacancies, default_priority: 2}
+  - {username: data_science_job, title: Data Science работа, categories: [data, ai], experience: [junior, middle, senior], format: vacancies, default_priority: 2}
+  - {username: data_science_place, title: Data Science комьюнити, categories: [data], experience: [any], format: community, default_priority: 3}
+  - {username: ml_data_science_job, title: ML и Data Science, categories: [data, ai], experience: [junior, middle, senior], format: vacancies, default_priority: 2}
+  - {username: Machinelearning_Jobs, title: Machine Learning вакансии, categories: [data, ai], experience: [junior, middle, senior], format: vacancies, default_priority: 2}
+  - {username: ml_jobs, title: Machine Learning, categories: [data, ai], experience: [junior, middle, senior], format: vacancies, default_priority: 2}
+  - {username: ml_jobs_kz, title: ML Казахстан, categories: [data, regional], experience: [junior, middle], format: vacancies, default_priority: 4}
+  - {username: ds_jobs, title: Data Science вакансии, categories: [data], experience: [junior, middle, senior], format: vacancies, default_priority: 2}
+  - {username: data_jobs, title: Анализ данных, categories: [data], experience: [junior, middle, senior], format: vacancies, default_priority: 1}
+  - {username: datajob, title: Data вакансии, categories: [data], experience: [junior, middle, senior], format: vacancies, default_priority: 2}
+  - {username: datajobs, title: Data jobs международные, categories: [data, remote], experience: [junior, middle, senior], format: vacancies, default_priority: 2}
+  - {username: datajobskz, title: Data вакансии Казахстан, categories: [data, regional], experience: [junior, middle], format: vacancies, default_priority: 4}
+  - {username: data_vacancies, title: Data вакансии, categories: [data], experience: [junior, middle, senior], format: vacancies, default_priority: 2}
+  - {username: bds_job, title: Big Data Science, categories: [data], experience: [middle, senior], format: vacancies, default_priority: 3}
+  - {username: opento_data, title: Data вакансии международные, categories: [data, remote], experience: [junior, middle, senior], format: vacancies, default_priority: 2}
+  - {username: runello_rus_datascience, title: Удалёнка для аналитиков данных, categories: [data, remote], experience: [junior, middle, senior], format: vacancies, default_priority: 2}
+  - {username: runello_rus_engineeringscience, title: Удалёнка Engineering Science, categories: [data, remote], experience: [junior, middle, senior], format: vacancies, default_priority: 3}
+
+  # ===== Информационная безопасность =====
+  - {username: infosec_jobs, title: InfoSec специалисты, categories: [infosec], experience: [junior, middle, senior], format: vacancies, default_priority: 1}
+  - {username: infosec_work, title: InfoSec работа, categories: [infosec], experience: [junior, middle, senior], format: vacancies, default_priority: 2}
+  - {username: cybersecurity_jobs, title: Кибербезопасность, categories: [infosec], experience: [junior, middle, senior], format: vacancies, default_priority: 2}
+  - {username: CyberSecurityJobs, title: Cyber Security вакансии, categories: [infosec], experience: [junior, middle, senior], format: vacancies, default_priority: 2}
+  - {username: cybervacancies_channel, title: Пентестинг и кибербезопасность, categories: [infosec], experience: [junior, middle, senior], format: vacancies, default_priority: 2}
+  - {username: pentesting_jobs, title: Пентестинг, categories: [infosec], experience: [junior, middle, senior], format: vacancies, default_priority: 2}
+  - {username: Pentest_AppSec_DevSecOps_jobs, title: Pentest, AppSec, DevSecOps, categories: [infosec], experience: [junior, middle, senior], format: vacancies, default_priority: 2}
+  - {username: appsec_job, title: AppSec вакансии, categories: [infosec], experience: [middle, senior], format: vacancies, default_priority: 3}
+  - {username: cisoclub, title: CISO клуб и вакансии, categories: [infosec, lead], experience: [senior], format: vacancies, default_priority: 4}
+
+  # ===== CMS и платформы =====
+  - {username: jobs1c, title: Вакансии в сфере 1С, categories: [cms, 1c], experience: [junior, middle, senior], format: vacancies, default_priority: 2}
+  - {username: joboneC, title: Работа в 1С, categories: [cms, 1c], experience: [junior, middle, senior], format: vacancies, default_priority: 2}
+  - {username: Bitrix_1C_Dev_Job, title: 1С и Bitrix разработчики, categories: [cms, 1c, bitrix], experience: [junior, middle, senior], format: vacancies, default_priority: 2}
+  - {username: resume_1c, title: Резюме 1С специалистов, categories: [cms, 1c], experience: [any], format: community, default_priority: 4, enabled: false}
+  - {username: FastCodeCareer, title: 1С карьера и работа, categories: [cms, 1c], experience: [junior, middle, senior], format: vacancies, default_priority: 3}
+  - {username: smoke1c, title: 1С предприятие чат, categories: [cms, 1c], experience: [any], format: community, default_priority: 4}
+  - {username: esres_1c, title: 1С в штат и аутстаффинг, categories: [cms, 1c], experience: [junior, middle, senior], format: vacancies, default_priority: 3}
+  - {username: job_1C_SQL, title: SQL и 1С специалисты, categories: [cms, 1c, data], experience: [junior, middle, senior], format: vacancies, default_priority: 3}
+  - {username: bitrix24_work, title: Битрикс24 вакансии и резюме, categories: [cms, bitrix], experience: [junior, middle, senior], format: vacancies, default_priority: 3}
+  - {username: bitrixworkrabota, title: Битрикс и Битрикс24, categories: [cms, bitrix], experience: [junior, middle, senior], format: vacancies, default_priority: 3}
+  - {username: wordpress_jobs, title: WordPress разработчики, categories: [cms, wordpress], experience: [junior, middle], format: vacancies, default_priority: 3}
+  - {username: joomla_jobs, title: Joomla разработчики, categories: [cms, joomla], experience: [junior, middle], format: vacancies, default_priority: 4, enabled: false}
+  - {username: sql_jobs, title: SQL специалисты, categories: [data, backend], experience: [junior, middle, senior], format: vacancies, default_priority: 2}
+
+  # ===== Архитекторы и тимлиды =====
+  - {username: itarchitect_jobs, title: ИТ-архитекторы, categories: [lead], experience: [senior], format: vacancies, default_priority: 3}
+  - {username: teamlead_job_it, title: Lead разработчики, тимлиды, categories: [lead], experience: [senior], format: vacancies, default_priority: 3}
+  - {username: jobfortm, title: "Technical Managers: CTO, CIO, Head of", categories: [lead], experience: [senior], format: vacancies, default_priority: 3}
+
+  # ===== Embedded =====
+  - {username: rabotaembedded, title: Embedded разработка, categories: [embedded], experience: [junior, middle, senior], format: vacancies, default_priority: 2}
+
+  # ===== Маркетинг =====
+  - {username: vacancysmm, title: SMM-менеджеры, categories: [marketing], experience: [junior, middle, senior], format: vacancies, default_priority: 2}
+  - {username: dnative_job, title: Вакансии от агентства D.Native, categories: [marketing, design], experience: [junior, middle, senior], format: vacancies, default_priority: 3}
+  - {username: comeinlena, title: SMM вакансии от Лены, categories: [marketing], experience: [junior, middle], format: vacancies, default_priority: 3}
+  - {username: reklamodromo, title: Таргет и директ, categories: [marketing], experience: [junior, middle, senior], format: vacancies, default_priority: 3}
+  - {username: targetolog_jobs, title: Таргетологи, categories: [marketing], experience: [junior, middle], format: vacancies, default_priority: 3}
+  - {username: jobindigital, title: Digital marketing, SMM, SEO, таргет, categories: [marketing], experience: [junior, middle, senior], format: vacancies, default_priority: 2}
+  - {username: seohr, title: SEO специалисты, categories: [marketing], experience: [junior, middle, senior], format: vacancies, default_priority: 3}
+  - {username: contextad_jobs, title: Контекстная реклама, categories: [marketing], experience: [junior, middle], format: vacancies, default_priority: 3}
+  - {username: performance_jobs, title: Перформанс-маркетинг, categories: [marketing], experience: [junior, middle, senior], format: vacancies, default_priority: 3}
+  - {username: growth_hacking_jobs, title: Growth-специалисты, categories: [marketing], experience: [junior, middle, senior], format: vacancies, default_priority: 3}
+  - {username: affiliate_jobs, title: Аффилейт-маркетинг, categories: [marketing], experience: [junior, middle, senior], format: vacancies, default_priority: 3}
+  - {username: hrcpa, title: Affiliate, SMM, CPA, categories: [marketing], experience: [junior, middle], format: vacancies, default_priority: 4}
+  - {username: marketing_jobs, title: Маркетологи всех направлений, categories: [marketing], experience: [junior, middle, senior], format: vacancies, default_priority: 1}
+  - {username: rabota_go, title: Маркетинг и продажи, categories: [marketing, sales], experience: [junior, middle, senior], format: vacancies, default_priority: 3}
+  - {username: digital_jobster, title: Digital-вакансии, categories: [marketing], experience: [junior, middle, senior], format: vacancies, default_priority: 3}
+
+  # ===== Дизайн =====
+  - {username: fordesigner, title: Дизайнеры от New.HR, categories: [design], experience: [junior, middle, senior], format: vacancies, default_priority: 1}
+  - {username: jun_hi_vacancies, title: UX/UI вакансии для начинающих, categories: [design], experience: [junior], format: vacancies, default_priority: 1}
+  - {username: designer_ru, title: Дизайнерские вакансии и фриланс, categories: [design], experience: [junior, middle, senior], format: vacancies, default_priority: 2}
+  - {username: designer_jobs, title: Дизайнерские вакансии, categories: [design], experience: [junior, middle, senior], format: vacancies, default_priority: 2}
+  - {username: uxwork, title: Продуктовые дизайнеры, categories: [design, product], experience: [junior, middle, senior], format: vacancies, default_priority: 2}
+  - {username: uxinvite, title: UX/UI материалы и вакансии, categories: [design], experience: [junior, middle], format: community, default_priority: 3}
+  - {username: uiux_jb, title: UI/UX jobs, categories: [design], experience: [junior, middle, senior], format: vacancies, default_priority: 2}
+  - {username: uiux_jobs, title: UI/UX вакансии, categories: [design], experience: [junior, middle, senior], format: vacancies, default_priority: 1}
+  - {username: uiux_jobs_resumes, title: UI/UX вакансии и резюме, categories: [design], experience: [junior, middle, senior], format: vacancies, default_priority: 3}
+  - {username: uxui_jobs, title: UX/UI вакансии, categories: [design], experience: [junior, middle, senior], format: vacancies, default_priority: 2}
+  - {username: design_jobs_uxui, title: Дизайн UI/UX, categories: [design], experience: [junior, middle, senior], format: vacancies, default_priority: 2}
+  - {username: designers_ux_ui_graph_jobs, title: UX, UI, графика, categories: [design], experience: [junior, middle, senior], format: vacancies, default_priority: 2}
+  - {username: disignjob, title: Заказы и вакансии для дизайнеров, categories: [design], experience: [junior, middle], format: vacancies, default_priority: 2}
+  - {username: junior_designers, title: Джуниор-дизайнеры, categories: [design], experience: [junior], format: vacancies, default_priority: 1}
+  - {username: work_looking, title: Дизайнеры и диджитал-специалисты, categories: [design, marketing], experience: [junior, middle], format: vacancies, default_priority: 3}
+  - {username: workcatcher, title: Вакансии для дизайнеров, categories: [design], experience: [junior, middle, senior], format: vacancies, default_priority: 2}
+  - {username: jobs_design, title: Дизайн-вакансии, categories: [design], experience: [junior, middle, senior], format: vacancies, default_priority: 2}
+  - {username: Designs_job, title: Дизайн-работа, categories: [design], experience: [junior, middle, senior], format: vacancies, default_priority: 2}
+  - {username: design_vacancy, title: Дизайн-вакансии, categories: [design], experience: [junior, middle, senior], format: vacancies, default_priority: 3}
+  - {username: designwork_vacansy, title: Дизайн-работа, categories: [design], experience: [junior, middle, senior], format: vacancies, default_priority: 3}
+  - {username: motion_design_jobs, title: Motion-дизайнеры, categories: [design, video], experience: [junior, middle, senior], format: vacancies, default_priority: 3}
+  - {username: motionhunter, title: Motion-специалисты, categories: [design, video], experience: [junior, middle, senior], format: vacancies, default_priority: 3}
+  - {username: graphic_design_jobs, title: Графические дизайнеры, categories: [design], experience: [junior, middle, senior], format: vacancies, default_priority: 2}
+  - {username: zakaz_design, title: Заказы на дизайн, categories: [design], experience: [junior, middle], format: vacancies, default_priority: 3}
+  - {username: illustrator_jobs, title: Иллюстраторы, categories: [design], experience: [junior, middle], format: vacancies, default_priority: 3}
+  - {username: product_design_jobs, title: Продуктовый дизайн, categories: [design, product], experience: [junior, middle, senior], format: vacancies, default_priority: 2}
+  - {username: 3d_design_jobs, title: 3D-дизайнеры, categories: [design, gamedev], experience: [junior, middle, senior], format: vacancies, default_priority: 3}
+
+  # ===== Продукт и менеджмент =====
+  - {username: forproducts, title: Продакт-менеджеры и продакт-оунеры, categories: [product], experience: [junior, middle, senior], format: vacancies, default_priority: 1}
+  - {username: hireproproduct, title: Продуктовые вакансии, categories: [product], experience: [junior, middle, senior], format: vacancies, default_priority: 2}
+  - {username: product_jobs, title: Вакансии для продактов, categories: [product], experience: [junior, middle, senior], format: vacancies, default_priority: 2}
+  - {username: products_jobs, title: Products jobs, categories: [product], experience: [junior, middle, senior], format: vacancies, default_priority: 3}
+  - {username: product_owner_jobs, title: Product Owners, categories: [product], experience: [middle, senior], format: vacancies, default_priority: 3}
+  - {username: hh_vacancy_product_project, title: Продукт и проджект от hh.ru, categories: [product], experience: [junior, middle, senior], format: vacancies, default_priority: 2}
+  - {username: product_project_hr_geeklink, title: Продукт и проджект от geeklink, categories: [product], experience: [junior, middle, senior], format: vacancies, default_priority: 2}
+  - {username: projects_jobs, title: Управление проектами, categories: [product, project], experience: [junior, middle, senior], format: vacancies, default_priority: 2}
+  - {username: projects_jobs_feed, title: Автоматическая лента проджектов, categories: [product, project], experience: [junior, middle, senior], format: vacancies, default_priority: 3}
+  - {username: agile_jobs, title: Agile-коучи, categories: [product, project], experience: [middle, senior], format: vacancies, default_priority: 3}
+  - {username: pmclub, title: Для проджект-менеджеров, categories: [project], experience: [junior, middle, senior], format: community, default_priority: 3}
+  - {username: foranalysts, title: Digital-аналитики и Data Science, categories: [analytics, data], experience: [junior, middle, senior], format: vacancies, default_priority: 1}
+  - {username: analyst_geeklink, title: Аналитики от geeklink, categories: [analytics], experience: [junior, middle, senior], format: vacancies, default_priority: 2}
+  - {username: analyst_job, title: Аналитики — вакансии, categories: [analytics], experience: [junior, middle, senior], format: vacancies, default_priority: 2}
+  - {username: analysts_hunter, title: Аналитики-хантер, categories: [analytics], experience: [junior, middle, senior], format: vacancies, default_priority: 2}
+  - {username: ba_jobs, title: Бизнес-аналитики, categories: [analytics], experience: [junior, middle, senior], format: vacancies, default_priority: 2}
+  - {username: data_analyst_jobs, title: Аналитики данных, categories: [analytics, data], experience: [junior, middle], format: vacancies, default_priority: 1}
+  - {username: forallsales, title: Сейлзы, биздевы, аккаунты, CCO, categories: [sales], experience: [junior, middle, senior], format: vacancies, default_priority: 2}
+
+  # ===== Контент =====
+  - {username: textodromo, title: Агрегатор для пишущих специалистов, categories: [content], experience: [junior, middle, senior], format: vacancies, default_priority: 1}
+  - {username: self_ma, title: Копирайтеры и редакторы, categories: [content], experience: [junior, middle], format: vacancies, default_priority: 2}
+  - {username: norm_work, title: Вакансии для авторов, categories: [content], experience: [junior, middle], format: vacancies, default_priority: 2}
+  - {username: copywriter_vacancies, title: Копирайтеры, categories: [content], experience: [junior, middle], format: vacancies, default_priority: 2}
+  - {username: work_for_writers, title: Пишущие специалисты, categories: [content], experience: [junior, middle], format: vacancies, default_priority: 2}
+  - {username: freelancechoice, title: Копирайтинг, categories: [content], experience: [junior, middle], format: vacancies, default_priority: 3}
+  - {username: normrabota, title: Копирайтеры, редакторы, контент-маркетологи, SMM, categories: [content, marketing], experience: [junior, middle], format: vacancies, default_priority: 2}
+  - {username: textmoney, title: Удалённая работа для авторов и редакторов, categories: [content, remote], experience: [junior, middle], format: vacancies, default_priority: 2}
+  - {username: prwork, title: PR-специалисты, categories: [content, marketing], experience: [junior, middle, senior], format: vacancies, default_priority: 2}
+  - {username: pr_jobs, title: PR вакансии, categories: [content, marketing], experience: [junior, middle, senior], format: vacancies, default_priority: 2}
+  - {username: journalist_jobs, title: Журналисты, categories: [content], experience: [junior, middle, senior], format: vacancies, default_priority: 3}
+  - {username: media_jobs, title: Медиа-вакансии, categories: [content], experience: [junior, middle, senior], format: vacancies, default_priority: 3}
+  - {username: dddwork, title: Работа в медиа, categories: [content], experience: [junior, middle], format: vacancies, default_priority: 3}
+  - {username: communication_department, title: Управление через коммуникации, categories: [content], experience: [middle, senior], format: vacancies, default_priority: 4}
+  - {username: nikolas_page, title: СМИ и Digital, categories: [content], experience: [junior, middle], format: community, default_priority: 4}
+  - {username: delaemknigi, title: Книжная индустрия, categories: [content], experience: [junior, middle], format: vacancies, default_priority: 4, enabled: false}
+  - {username: ux_writer_jobs, title: UX-писатели, categories: [content, design], experience: [junior, middle], format: vacancies, default_priority: 3}
+  - {username: community_manager_jobs, title: Комьюнити-менеджеры, categories: [content, marketing], experience: [junior, middle], format: vacancies, default_priority: 3}
+  - {username: video_jobs, title: Видеографы и монтажёры, categories: [content, video], experience: [junior, middle, senior], format: vacancies, default_priority: 3}
+
+  # ===== HR и рекрутинг =====
+  - {username: aacahb, title: HR вакансии AACAHB, categories: [hr], experience: [junior, middle, senior], format: vacancies, default_priority: 3}
+  - {username: kadroviku, title: Для кадровиков, categories: [hr], experience: [junior, middle, senior], format: vacancies, default_priority: 3}
+  - {username: typicalcompany, title: TYPICAL HR, categories: [hr], experience: [any], format: community, default_priority: 4}
+  - {username: hirockits, title: Для IT-рекрутеров, categories: [hr, it_general], experience: [junior, middle, senior], format: vacancies, default_priority: 2}
+  - {username: hrinform, title: HR события и новости, categories: [hr], experience: [any], format: community, default_priority: 4}
+  - {username: hrwisdom, title: HR практики и кейсы, categories: [hr], experience: [any], format: community, default_priority: 4}
+  - {username: hrwork, title: HR журнал, categories: [hr], experience: [any], format: community, default_priority: 4}
+  - {username: Hey_hr, title: Про HR-процессы, categories: [hr], experience: [any], format: community, default_priority: 4}
+  - {username: ancorholding, title: От ANCOR, categories: [hr], experience: [junior, middle, senior], format: vacancies, default_priority: 3}
+  - {username: talent_hunters, title: Talent Hunters, categories: [hr], experience: [junior, middle, senior], format: vacancies, default_priority: 3}
+  - {username: saba_hunter, title: Saba Hunter, categories: [hr], experience: [junior, middle, senior], format: vacancies, default_priority: 3}
+  - {username: ready_hr, title: Про сложный подбор просто, categories: [hr], experience: [any], format: community, default_priority: 4}
+  - {username: hrbazaar_magazine, title: Журнал о T&D в России, categories: [hr], experience: [any], format: community, default_priority: 4}
+  - {username: t_boutique, title: Тренды и новости T&D, categories: [hr], experience: [any], format: community, default_priority: 4}
+  - {username: liveitrecruitment, title: IT-рекрутинг, categories: [hr, it_general], experience: [junior, middle, senior], format: vacancies, default_priority: 2}
+  - {username: onaboka, title: HR и психотерапия с юмором, categories: [hr], experience: [any], format: community, default_priority: 4}
+  - {username: career_booster, title: Правила игры на рынке труда, categories: [career], experience: [any], format: community, default_priority: 4}
+  - {username: L_recruitin, title: Соединяем соискателей и работодателей, categories: [hr], experience: [junior, middle, senior], format: vacancies, default_priority: 3}
+
+  # ===== Финансы и консалтинг =====
+  - {username: tpeople, title: Аудит и консалтинг, categories: [finance], experience: [junior, middle, senior], format: vacancies, default_priority: 2}
+  - {username: bankman_20, title: Вакансии в банках, categories: [finance], experience: [junior, middle, senior], format: vacancies, default_priority: 2}
+  - {username: flesspro, title: Карьера в консалтинге, categories: [finance], experience: [junior, middle, senior], format: vacancies, default_priority: 3}
+  - {username: careerinconsulting, title: Big4 и консалтинг, categories: [finance], experience: [junior, middle, senior], format: vacancies, default_priority: 3}
+  - {username: finexecutive, title: Финансы, инвестиции, консалтинг и IT, categories: [finance, it_general], experience: [junior, middle, senior], format: vacancies, default_priority: 2}
+  - {username: financeazt, title: Работа и финансы, categories: [finance], experience: [junior, middle, senior], format: vacancies, default_priority: 3}
+  - {username: bloconomica, title: Экономика и финансы, categories: [finance], experience: [any], format: community, default_priority: 4}
+
+  # ===== Релокация и международные =====
+  - {username: evacuatejobs, title: Удалёнка, релокация, вакансии, categories: [relocation, remote], experience: [junior, middle, senior], format: vacancies, default_priority: 2}
+  - {username: Relocats, title: IT Relocation от Inflow, categories: [relocation], experience: [junior, middle, senior], format: vacancies, default_priority: 3}
+  - {username: young_relocate, title: Зарубежные IT-компании с прямыми HR, categories: [relocation], experience: [junior, middle, senior], format: vacancies, default_priority: 2}
+  - {username: time2find, title: Новости, советы и вакансии с релокацией, categories: [relocation], experience: [junior, middle, senior], format: vacancies, default_priority: 3}
+  - {username: rusukrjobs, title: Работа для русскоязычных за рубежом, categories: [relocation], experience: [junior, middle, senior], format: vacancies, default_priority: 3}
+  - {username: sea_relocation, title: Жить и работать на побережье, categories: [relocation], experience: [any], format: community, default_priority: 4}
+  - {username: careernoborders, title: Карьера в IT за рубежом, categories: [relocation], experience: [junior, middle, senior], format: vacancies, default_priority: 2}
+  - {username: RelocationDEV, title: Как уехать, получить ВНЖ, забрать котика, categories: [relocation], experience: [any], format: community, default_priority: 4}
+  - {username: relocate_easy, title: Гайды и кейсы по релокации, categories: [relocation], experience: [any], format: community, default_priority: 4}
+  - {username: good_workers, title: Как устроиться в Германии, Испании, Европе, categories: [relocation], experience: [junior, middle, senior], format: vacancies, default_priority: 3}
+  - {username: ekspat_info, title: Эмиграция и релокация, categories: [relocation], experience: [any], format: community, default_priority: 4}
+  - {username: digitalnomadsdv, title: Сообщество цифровых кочевников, categories: [relocation, remote], experience: [any], format: community, default_priority: 4}
+  - {username: helpemigrant, title: Эмиграция без удалёнки, categories: [relocation], experience: [any], format: community, default_priority: 4}
+  - {username: itfinland, title: Релокация в Финляндию, categories: [relocation], experience: [junior, middle, senior], format: vacancies, default_priority: 3}
+  - {username: findjob_cz, title: Работа в Праге, categories: [relocation], experience: [junior, middle, senior], format: vacancies, default_priority: 3}
+  - {username: kipr_rabota_vakansii, title: Кипр, categories: [relocation], experience: [junior, middle, senior], format: vacancies, default_priority: 3}
+  - {username: trabajo_spain, title: Испания, categories: [relocation], experience: [junior, middle, senior], format: vacancies, default_priority: 3}
+  - {username: work_israel_apal, title: Израиль, categories: [relocation], experience: [junior, middle, senior], format: vacancies, default_priority: 3}
+  - {username: russianus, title: США для русскоязычных, categories: [relocation], experience: [junior, middle, senior], format: vacancies, default_priority: 3}
+  - {username: jobs_in_dubai, title: Вакансии Дубая, categories: [relocation], experience: [junior, middle, senior], format: vacancies, default_priority: 3}
+  - {username: BROOTTO_Jobs, title: Работа в Израиле, categories: [relocation], experience: [junior, middle, senior], format: vacancies, default_priority: 3}
+  - {username: usa_jobs, title: Work and Travel, работа и виза в США, categories: [relocation], experience: [junior], format: vacancies, default_priority: 4}
+  - {username: Alexstaffagency, title: Международный IT-подбор и релокация, categories: [relocation, hr], experience: [junior, middle, senior], format: vacancies, default_priority: 3}
+  - {username: opento_dev, title: Международные вакансии для разработчиков, categories: [relocation, dev], experience: [junior, middle, senior], format: vacancies, default_priority: 2}
+  - {username: Serbian_QA_Hub, title: QA Hub и оффлайн-ивенты в Сербии, categories: [relocation, qa], experience: [junior, middle, senior], format: community, default_priority: 4}
+  - {username: chursovQA, title: Работа тестировщиком в Сербии, categories: [relocation, qa], experience: [junior, middle], format: vacancies, default_priority: 4}
+  - {username: youritjob, title: IT работа в Сербии и удалёнка, categories: [relocation], experience: [junior, middle, senior], format: vacancies, default_priority: 3}
+  - {username: serbia_jobs, title: IT вакансии в Сербии, categories: [relocation], experience: [junior, middle, senior], format: vacancies, default_priority: 3}
+  - {username: itconnectbelgrade, title: IT-комьюнити и митапы в Белграде, categories: [relocation], experience: [any], format: community, default_priority: 4}
+  - {username: relocate_serbia, title: Авторский канал о переезде в Сербию, categories: [relocation], experience: [any], format: community, default_priority: 4}
+  - {username: hub_cy, title: IT-тусовка на Кипре, categories: [relocation], experience: [any], format: community, default_priority: 4}
+  - {username: cyithr, title: Вакансии кипрских IT-компаний, categories: [relocation], experience: [junior, middle, senior], format: vacancies, default_priority: 3}
+  - {username: jobsincyprus, title: Вакансии в IT на Кипре, categories: [relocation], experience: [junior, middle, senior], format: vacancies, default_priority: 3}
+  - {username: GeorgiaRelocated, title: Чат для переехавших в Грузию, categories: [relocation], experience: [any], format: community, default_priority: 4}
+  - {username: montenegro_it_jobs, title: IT вакансии в Черногории, categories: [relocation], experience: [junior, middle, senior], format: vacancies, default_priority: 3}
+  - {username: montenergo_it, title: Чат айтишников из Черногории, categories: [relocation], experience: [any], format: community, default_priority: 4}
+  - {username: montenegro_it_events, title: IT-события в Черногории, categories: [relocation], experience: [any], format: community, default_priority: 4}
+  - {username: itkazahstan, title: Чат айтишников в Казахстане, categories: [regional], experience: [any], format: community, default_priority: 4}
+  - {username: acrossschool, title: Английский для IT и digital, categories: [education], experience: [any], format: community, default_priority: 4, enabled: false}
+
+  # ===== Региональные каналы =====
+  - {username: vacansi_msk, title: Москва и МО, категории: вакансии, categories: [regional], experience: [any], format: vacancies, default_priority: 3}
+  - {username: rabota_moskva_77, title: Горячие предложения в Москве, categories: [regional], experience: [any], format: vacancies, default_priority: 3}
+  - {username: goodpeople_pro, title: Санкт-Петербург, categories: [regional], experience: [any], format: vacancies, default_priority: 3}
+  - {username: HandyMan_SPb, title: Работа в Питере, categories: [regional], experience: [any], format: vacancies, default_priority: 3}
+  - {username: Rabota_Kazan_1161, title: Казань, categories: [regional], experience: [any], format: vacancies, default_priority: 3}
+  - {username: rabotavsochi_t, title: Сочи, categories: [regional], experience: [any], format: vacancies, default_priority: 4}
+  - {username: rostov_job, title: Ростов-на-Дону от агентства Кадровик, categories: [regional], experience: [any], format: vacancies, default_priority: 3}
+  - {username: jobnsk, title: Новосибирск, categories: [regional], experience: [any], format: vacancies, default_priority: 3}
+  - {username: syktyvkarru, title: Сыктывкар, categories: [regional], experience: [any], format: vacancies, default_priority: 4}
+  - {username: PermskiRabota, title: Работа и подработка в Перми, categories: [regional], experience: [any], format: vacancies, default_priority: 4}
+  - {username: halturka_neru, title: Подработка в Нерюнгри, categories: [regional], experience: [any], format: vacancies, default_priority: 4}
+  - {username: vacancynn, title: Нижний Новгород, categories: [regional], experience: [any], format: vacancies, default_priority: 3}
+  - {username: kaluga_zarabotok, title: Заработок в Калуге, categories: [regional], experience: [any], format: vacancies, default_priority: 4}
+  - {username: tvermillionair, title: Тверь, categories: [regional], experience: [any], format: vacancies, default_priority: 4}
+
+  # ===== Боты (не парсятся как каналы — отключены) =====
+  - {username: g_jobbot, title: IT с зарплатными вилками, categories: [it_general], experience: [any], format: bot, default_priority: 4, enabled: false}
+  - {username: Freelance_find_bot, title: Фриланс по ключевым словам, categories: [it_general], experience: [any], format: bot, default_priority: 4, enabled: false}
+  - {username: finder_work_bot, title: Поиск с функцией избранного, categories: [it_general], experience: [any], format: bot, default_priority: 4, enabled: false}
+  - {username: geeklinkio_bot, title: Фильтры по уровню специалиста, categories: [it_general], experience: [any], format: bot, default_priority: 4, enabled: false}
+  - {username: BlaBlaWorkBot, title: Публикация вакансий в каналы, categories: [it_general], experience: [any], format: bot, default_priority: 4, enabled: false}
+  - {username: gamedevHR_bot, title: Размещение резюме в GameDev, categories: [gamedev], experience: [any], format: bot, default_priority: 4, enabled: false}

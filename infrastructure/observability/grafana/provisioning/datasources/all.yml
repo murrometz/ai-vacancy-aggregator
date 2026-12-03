@@ -1,0 +1,47 @@
+# Grafana: provisioning datasource'ов (этап 2 ТЗ).
+#
+# Три datasource: Prometheus (метрики), Loki (логи), Tempo (трейсы).
+# Все access: proxy — Grafana ходит по внутренней docker-сети; порты
+# Loki/Tempo наружу не публикуются.
+#
+# Ключевая связка для критерия приёмки «из Tempo в логи Loki по trace_id»:
+# traceToLogsV2 — из спана в Tempo клик -> Loki с готовым запросом
+# {service="job-scoring"} | json | trace_id="...". Поля trace_id и level
+# лежат внутри JSON-строки (structlog), поэтому парсинг через | json.
+apiVersion: 1
+
+datasources:
+  - name: Prometheus
+    uid: prometheus
+    type: prometheus
+    access: proxy
+    url: http://prometheus:9090
+    isDefault: true
+    jsonData:
+      timeInterval: 15s   # = scrape_interval в prometheus.yml
+
+  - name: Loki
+    uid: loki
+    type: loki
+    access: proxy
+    url: http://loki:3100
+    jsonData:
+      maxLines: 2000
+
+  - name: Tempo
+    uid: tempo
+    type: tempo
+    access: proxy
+    url: http://tempo:3200
+    jsonData:
+      nodeGraph:
+        enabled: true
+      traceToLogsV2:
+        datasourceUid: loki
+        spanStartEndShift: 0
+        tags: ["service.name"]
+        lokiSearch: true
+        # запрос в Loki из спана Tempo: service у нас = имя compose-сервиса
+        # (api/worker), но тег спана service.name = job-scoring; берём общий
+        # селектор по сервису приложения + парсинг JSON-строки
+        customQuery: '{service=~"api|worker"} | json | trace_id="$__trace_id"'

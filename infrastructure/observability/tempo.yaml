@@ -1,0 +1,47 @@
+# Tempo 2.6.0 — локальный монолит для стека observability.
+# Правки против предыдущей версии:
+#   - max_block_duration перенесён под ingester (в tempodb.Config его нет);
+#   - block_retention перенесён под compactor.compaction;
+#   - overrides: формат legacy (плоский metrics_generator_processors) —
+#     overrides.defaults в 2.6.0 не парсится ("field defaults not found").
+server:
+  http_listen_port: 3200
+
+distributor:
+  receivers:
+    otlp:
+      protocols:
+        grpc:
+          endpoint: 0.0.0.0:4317
+        http:
+          endpoint: 0.0.0.0:4318
+
+ingester:
+  max_block_duration: 5m      # блок сбрасывается не позже, чем через 5 минут — трейсы быстро доступны в Loki/Grafana
+  trace_idle_period: 10s
+
+compactor:
+  compaction:
+    compaction_window: 1h
+    block_retention: 24h      # хранить трейсы сутки — для локального стека достаточно
+
+metrics_generator:
+  registry:
+    external_labels:
+      source: tempo
+      cluster: job-scoring
+  storage:
+    remote_write:
+      - url: http://prometheus:9090/api/v1/write
+
+storage:
+  trace:
+    backend: local
+    local:
+      path: /var/tempo/blocks
+    wal:
+      path: /var/tempo/wal
+
+overrides:
+  # legacy-формат для 2.6.x: плоский ключ вместо overrides.defaults
+  metrics_generator_processors: [service-graphs, span-metrics]
