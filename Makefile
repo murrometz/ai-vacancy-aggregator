@@ -7,7 +7,7 @@ NLI_MODEL := $(API_DIR)/src/services/models/nli_onnx/onnx/model_quantized.onnx
 
 .DEFAULT_GOAL := help
 .PHONY: help setup venv poetry env secret up stop restart down build download-local-model \
-	logs logs-api logs-worker logs-ui shell db-shell tg-login migrate clean pack-code
+	logs logs-api logs-worker logs-ui shell db-shell tg-login migrate clean
 
 help:
 	@echo "Установка и настройка:"
@@ -101,9 +101,6 @@ clean:
 	@echo "ВНИМАНИЕ: удалит БД, вакансии и Telegram-сессию (все тома)."
 	@read -p "Продолжить? [y/N] " a; \
 	[ "$$a" = "y" ] && $(COMPOSE) down -v || echo "Отменено"
-
-pack-code:
-	find -type f | grep -v 'package-lock.json' | grep -v '\.env' | grep -v diveevo  | grep -v .onnx | grep -v .mypy_cache | grep -v .coverage | grep -v .gigaide | grep -v .openide | grep -v .aiforopenide | grep -v __pycache__ | grep -v .pytest_cache | grep -v tmp | grep -v poetry.lock | grep -v 'diveevo/export/pack\.txt' | grep -v .venv | grep -v .git | grep -v .idea | grep -v .gitkeep | grep -v node_modules | xargs -I % sh -c 'echo "\n=== % ===\n"; cat "%"; echo "\n\n=== END TASK ===\n"' > diveevo/export/pack.txt
 
 # NLI-модель для воркера: скачивается один раз, идемпотентно
 download-local-model:
